@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turan Pastanesi — 1962'den Bu Yana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #18120A;
+    --gold: #B8943A;
+    --gold-light: #D4AC58;
+    --cream: #FAF6EF;
+    --warm-white: #FFFDF9;
+    --muted: #7A6A56;
+    --divider: #E8DFD0;
+    --rose: #C9898A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 56px;
+    mix-blend-mode: normal;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(250, 246, 239, 0.92);
+    backdrop-filter: blur(12px);
+    padding: 16px 56px;
+    border-bottom: 1px solid var(--divider);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--warm-white);
+    transition: color 0.4s;
+    text-decoration: none;
+  }
+  nav.scrolled .nav-logo { color: var(--ink); }
+  .nav-links {
+    display: flex; gap: 40px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  nav.scrolled .nav-links a { color: var(--muted); }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border: 1px solid rgba(255,255,255,0.5);
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s;
+    border-radius: 2px;
+  }
+  nav.scrolled .nav-cta {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .nav-cta:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: white !important;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--ink);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse at 30% 60%, rgba(184,148,58,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 30%, rgba(201,137,138,0.1) 0%, transparent 50%),
+      linear-gradient(160deg, #1A130A 0%, #0E0906 50%, #1C1508 100%);
+  }
+  canvas#particles {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 0 24px;
+  }
+  .hero-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    margin-bottom: 28px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(72px, 10vw, 140px);
+    font-weight: 700;
+    line-height: 0.9;
+    color: var(--warm-white);
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s 0.5s forwards;
+  }
+  .hero-title span {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold);
+  }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2.5vw, 26px);
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-top: 24px;
+    margin-bottom: 56px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s 0.7s forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 20px; justify-content: center; align-items: center;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: 16px 44px;
+    background: var(--gold);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-ghost {
+    display: inline-block;
+    padding: 16px 44px;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0; animation: fadeUp 1s 1.2s forwards;
+  }
+  .hero-scroll span {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, rgba(184,148,58,0.8), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    background: var(--gold);
+    padding: 14px 0;
+    overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; white-space: nowrap;
+    animation: marquee 25s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--ink);
+    padding: 0 40px;
+    display: flex; align-items: center; gap: 40px;
+  }
+  .marquee-item::after {
+    content: '◆';
+    font-size: 8px;
+    opacity: 0.6;
+  }
+
+  /* SECTIONS */
+  section { padding: 120px 56px; }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 64px);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-body {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 480px;
+  }
+
+  /* ABOUT */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .about-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+  }
+  .about-img-main {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #2A1F10 0%, #3D2B14 40%, #1A1208 100%);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .about-img-main::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse at 40% 40%, rgba(184,148,58,0.2) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg width='400' height='500' viewBox='0 0 400 500' xmlns='http://www.w3.org/2000/svg'%3E%3Cellipse cx='200' cy='220' rx='120' ry='140' fill='%23B8943A' opacity='0.06'/%3E%3Ccircle cx='200' cy='200' r='90' fill='none' stroke='%23B8943A' stroke-width='0.5' opacity='0.3'/%3E%3Ccircle cx='200' cy='200' r='60' fill='none' stroke='%23B8943A' stroke-width='0.5' opacity='0.2'/%3E%3C/svg%3E") center/cover;
+  }
+  .about-img-emoji {
+    font-size: 120px;
+    filter: drop-shadow(0 20px 60px rgba(184,148,58,0.3));
+    position: relative; z-index: 1;
+  }
+  .about-badge {
+    position: absolute;
+    bottom: -24px; right: -24px;
+    width: 120px; height: 120px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 2px;
+    box-shadow: 0 8px 40px rgba(184,148,58,0.4);
+  }
+  .about-badge-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700;
+    color: var(--ink); line-height: 1;
+  }
+  .about-badge-text {
+    font-size: 9px; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(24,18,10,0.7);
+  }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 32px; margin-top: 48px;
+  }
+  .stat-item { border-left: 2px solid var(--gold); padding-left: 20px; }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px; font-weight: 700; line-height: 1;
+    color: var(--ink);
+  }
+  .stat-label {
+    font-size: 12px; color: var(--muted);
+    letter-spacing: 0.08em; margin-top: 4px;
+  }
+  .about-signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--gold);
+    margin-top: 40px;
+    opacity: 0.8;
+  }
+
+  /* PRODUCTS */
+  .products-section { background: var(--ink); padding: 120px 0; }
+  .products-header {
+    padding: 0 56px;
+    margin-bottom: 64px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .products-header .section-title { color: var(--warm-white); margin-bottom: 0; }
+  .products-header .section-eyebrow { color: var(--gold); }
+  .products-link {
+    font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+    white-space: nowrap;
+    transition: gap 0.3s;
+  }
+  .products-link:hover { gap: 16px; }
+  .products-track {
+    display: flex; gap: 24px;
+    overflow-x: auto; padding: 0 56px 20px;
+    scrollbar-width: thin; scrollbar-color: var(--gold) transparent;
+  }
+  .products-track::-webkit-scrollbar { height: 2px; }
+  .products-track::-webkit-scrollbar-thumb { background: var(--gold); }
+  .product-card {
+    min-width: 320px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s, border-color 0.4s;
+    flex-shrink: 0;
+  }
+  .product-card:hover { transform: translateY(-8px); border-color: rgba(184,148,58,0.4); }
+  .product-img {
+    height: 260px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 96px;
+    position: relative; overflow: hidden;
+  }
+  .product-img::before {
+    content: '';
+    position: absolute; inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .product-card:hover .product-img::before { opacity: 1; }
+  .pi-1 { background: linear-gradient(135deg, #2A1508, #1A0E05); }
+  .pi-1::before { background: radial-gradient(ellipse at center, rgba(184,148,58,0.15), transparent); }
+  .pi-2 { background: linear-gradient(135deg, #1A0D15, #0E0810); }
+  .pi-2::before { background: radial-gradient(ellipse at center, rgba(201,137,138,0.15), transparent); }
+  .pi-3 { background: linear-gradient(135deg, #0E1A0A, #0A1207); }
+  .pi-3::before { background: radial-gradient(ellipse at center, rgba(100,160,80,0.12), transparent); }
+  .pi-4 { background: linear-gradient(135deg, #1A1208, #120D05); }
+  .pi-4::before { background: radial-gradient(ellipse at center, rgba(200,160,80,0.15), transparent); }
+  .pi-5 { background: linear-gradient(135deg, #1A0A0A, #100606); }
+  .pi-5::before { background: radial-gradient(ellipse at center, rgba(200,80,80,0.1), transparent); }
+  .product-tag {
+    position: absolute; top: 16px; left: 16px;
+    font-size: 10px; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 5px 12px;
+    background: var(--gold); color: var(--ink);
+    border-radius: 2px;
+  }
+  .product-info { padding: 24px; }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 600;
+    color: var(--warm-white); margin-bottom: 8px;
+  }
+  .product-desc {
+    font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.45);
+    margin-bottom: 20px;
+  }
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400; color: var(--gold);
+  }
+  .product-add {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid rgba(184,148,58,0.4);
+    background: transparent; color: var(--gold);
+    font-size: 22px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s;
+  }
+  .product-add:hover {
+    background: var(--gold); color: var(--ink);
+    transform: rotate(90deg);
+  }
+
+  /* CRAFT */
+  .craft-section {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 120px; align-items: center;
+  }
+  .craft-steps { display: flex; flex-direction: column; gap: 0; }
+  .craft-step {
+    display: flex; gap: 32px; align-items: flex-start;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--divider);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .craft-step:first-child { padding-top: 0; }
+  .craft-step:last-child { border-bottom: none; }
+  .craft-step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px; font-weight: 400;
+    color: var(--gold); opacity: 0.6;
+    min-width: 32px; padding-top: 4px;
+  }
+  .craft-step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 600;
+    color: var(--ink); margin-bottom: 8px;
+    transition: color 0.3s;
+  }
+  .craft-step:hover .craft-step-title { color: var(--gold); }
+  .craft-step-text {
+    font-size: 14px; line-height: 1.7; color: var(--muted);
+  }
+  .craft-visual {
+    position: sticky; top: 120px;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #F0E8D8, #E8DCC8);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .craft-visual-inner { font-size: 140px; animation: float 4s ease-in-out infinite; }
+
+  /* TESTIMONIALS */
+  .testimonials-section {
+    background: var(--ink);
+    text-align: center;
+  }
+  .testimonials-header { margin-bottom: 64px; }
+  .testimonials-header .section-eyebrow { color: var(--gold); }
+  .testimonials-header .section-title { color: var(--warm-white); margin: 0 auto 0; max-width: 600px; }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; max-width: 1280px; margin: 0 auto;
+  }
+  .testimonial-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 48px 40px;
+    text-align: left;
+    transition: background 0.3s;
+  }
+  .testimonial-card:hover { background: rgba(184,148,58,0.05); }
+  .testimonial-stars { color: var(--gold); font-size: 14px; margin-bottom: 20px; }
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 20px; line-height: 1.6;
+    color: rgba(255,255,255,0.75); margin-bottom: 28px;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 14px; }
+  .testimonial-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), #8B6A20);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .testimonial-name {
+    font-size: 14px; font-weight: 500; color: var(--warm-white);
+  }
+  .testimonial-role {
+    font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 2px;
+  }
+
+  /* GALLERY */
+  .gallery-section { padding: 120px 0; }
+  .gallery-header { padding: 0 56px; margin-bottom: 48px; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 3px;
+    padding: 0 56px;
+  }
+  .gallery-item {
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px;
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.4s;
+  }
+  .gallery-item:hover { transform: scale(0.99); }
+  .gallery-item.large { grid-row: span 2; aspect-ratio: auto; min-height: 400px; }
+  .gallery-item:nth-child(1) { background: linear-gradient(135deg, #3D2B14, #2A1F10); font-size: 120px; }
+  .gallery-item:nth-child(2) { background: linear-gradient(135deg, #1A0D15, #120A10); }
+  .gallery-item:nth-child(3) { background: linear-gradient(135deg, #0E1A0A, #0A1207); }
+  .gallery-item:nth-child(4) { background: linear-gradient(135deg, #1A1208, #120D05); }
+  .gallery-item:nth-child(5) { background: linear-gradient(135deg, #1A0A10, #10060A); }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(24,18,10,0.8) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.4s;
+    display: flex; align-items: flex-end; padding: 24px;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; color: white;
+  }
+
+  /* CONTACT / CTA */
+  .cta-section {
+    background: var(--gold);
+    padding: 120px 56px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 60px; flex-wrap: wrap;
+  }
+  .cta-left .section-eyebrow { color: rgba(24,18,10,0.6); }
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 700; line-height: 1.1;
+    color: var(--ink);
+  }
+  .cta-actions { display: flex; flex-direction: column; gap: 16px; }
+  .cta-btn {
+    display: inline-block;
+    padding: 18px 48px;
+    background: var(--ink);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    border-radius: 2px;
+    transition: all 0.3s; text-align: center;
+  }
+  .cta-btn:hover { background: #000; transform: translateY(-2px); }
+  .cta-btn-outline {
+    display: inline-block;
+    padding: 18px 48px;
+    border: 2px solid rgba(24,18,10,0.4);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    border-radius: 2px;
+    transition: all 0.3s; text-align: center;
+  }
+  .cta-btn-outline:hover { background: rgba(24,18,10,0.1); }
+  .cta-info { display: flex; gap: 48px; margin-top: 24px; }
+  .cta-info-item span:first-child {
+    display: block; font-size: 11px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(24,18,10,0.6); margin-bottom: 4px;
+  }
+  .cta-info-item span:last-child {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; color: var(--ink);
+  }
+
+  /* FOOTER */
+  footer {
+    background: #0E0906;
+    padding: 80px 56px 40px;
+    color: rgba(255,255,255,0.3);
+  }
+  .footer-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 64px; gap: 48px; flex-wrap: wrap;
+  }
+  .footer-brand { max-width: 280px; }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 700;
+    color: var(--gold); margin-bottom: 16px;
+    display: block;
+  }
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px; line-height: 1.6;
+    color: rgba(255,255,255,0.4);
+  }
+  .footer-col h4 {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; color: rgba(255,255,255,0.5);
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul a {
+    font-size: 14px; color: rgba(255,255,255,0.3);
+    text-decoration: none; transition: color 0.3s;
+  }
+  .footer-col ul a:hover { color: var(--gold); }
+  .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.06); margin-bottom: 32px; }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+  }
+  .footer-bottom p { font-size: 12px; }
+  .footer-social { display: flex; gap: 20px; }
+  .footer-social a {
+    font-size: 12px; letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.3s;
+  }
+  .footer-social a:hover { color: var(--gold); }
+
+  /* CART BUBBLE */
+  .cart-bubble {
+    position: fixed; bottom: 32px; right: 32px; z-index: 200;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; cursor: pointer;
+    box-shadow: 0 8px 30px rgba(184,148,58,0.4);
+    transition: transform 0.3s;
+  }
+  .cart-bubble:hover { transform: scale(1.1); }
+  .cart-count {
+    position: absolute; top: -4px; right: -4px;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--rose); color: white;
+    font-size: 11px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-20px) rotate(2deg); }
+  }
+
+  /* REVEAL */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+    .nav-links { display: none; }
+    section { padding: 80px 24px; }
+    .about { grid-template-columns: 1fr; gap: 48px; }
+    .craft-section { grid-template-columns: 1fr; }
+    .craft-visual { display: none; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; padding: 0 24px; }
+    .gallery-item.large { grid-row: span 1; }
+    .cta-section { padding: 80px 24px; }
+    .products-header { padding: 0 24px; flex-direction: column; align-items: flex-start; gap: 16px; }
+    .products-track { padding: 0 24px 20px; }
+    .footer-top { flex-direction: column; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Turan</a>
+  <ul class="nav-links">
+    <li><a href="#urunler">Ürünler</a></li>
+    <li><a href="#hikaye">Hikayemiz</a></li>
+    <li><a href="#atölye">Atölye</a></li>
+    <li><a href="#galeri">Galeri</a></li>
+  </ul>
+  <a href="#iletisim" class="nav-cta">Sipariş Ver</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <canvas id="particles"></canvas>
+  <div class="hero-content">
+    <p class="hero-eyebrow">İstanbul'un en köklü pastanesi</p>
+    <h1 class="hero-title">
+      Turan
+      <span>Pastanesi</span>
+    </h1>
+    <p class="hero-subtitle">1962 · El yapımı · Geleneksel tarifler</p>
+    <div class="hero-actions">
+      <a href="#urunler" class="btn-primary">Ürünleri Keşfet</a>
+      <a href="#hikaye" class="btn-ghost">Hikayemiz</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Keşfet</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Pastacılık Sanatı</span>
+    <span class="marquee-item">El Yapımı Pasta</span>
+    <span class="marquee-item">Doğal Malzemeler</span>
+    <span class="marquee-item">62 Yıllık Lezzet</span>
+    <span class="marquee-item">Özel Tasarım Pastalar</span>
+    <span class="marquee-item">Günlük Taze Üretim</span>
+    <span class="marquee-item">Pastacılık Sanatı</span>
+    <span class="marquee-item">El Yapımı Pasta</span>
+    <span class="marquee-item">Doğal Malzemeler</span>
+    <span class="marquee-item">62 Yıllık Lezzet</span>
+    <span class="marquee-item">Özel Tasarım Pastalar</span>
+    <span class="marquee-item">Günlük Taze Üretim</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="hikaye">
+  <div class="about reveal">
+    <div class="about-visual">
+      <div class="about-img-main">
+        <div class="about-img-emoji">🎂</div>
+      </div>
+      <div class="about-badge">
+        <span class="about-badge-year">1962</span>
+        <span class="about-badge-text">Kuruluş</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <p class="section-eyebrow">Hikayemiz</p>
+      <h2 class="section-title">Ustadan <em>ustalığa</em> geçen bir lezzet</h2>
+      <p class="section-body">
+        Turan Pastanesi, 1962 yılında İstanbul Kadıköy'de Mehmet Turan'ın küçük bir tezgahta başlattığı macera ile hayat buldu. Bugün üçüncü nesil olarak sürdürdüğümüz bu geleneği, ne modernize ediyoruz ne de olduğu gibi bırakıyoruz — sadece mükemmelleştiriyoruz.
+      </p>
+      <p class="section-body" style="margin-top:16px">
+        Her pasta, her kurabiye, her dilim kek; yılların deneyimini ve nesillerin sevgisini taşıyor. Malzemelerimiz Türkiye'nin dört bir yanından, tariflerimiz ise dedemizin defterinden geliyor.
+      </p>
+      <div class="about-stats">
+        <div class="stat-item">
+          <div class="stat-number">62</div>
+          <div class="stat-label">Yıllık deneyim</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">80+</div>
+          <div class="stat-label">Çeşit ürün</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Nesil usta</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">12K+</div>
+          <div class="stat-label">Mutlu müşteri</div>
+        </div>
+      </div>
+      <div class="about-signature">— Ahmet Turan, Baş Pastacı</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="urunler">
+  <div class="products-header reveal">
+    <div>
+      <p class="section-eyebrow">Menümüz</p>
+      <h2 class="section-title" style="color:var(--warm-white)">Seçilmiş <em style="color:var(--gold)">lezzetler</em></h2>
+    </div>
+    <a href="#" class="products-link">Tüm ürünler →</a>
+  </div>
+  <div class="products-track">
+
+    <div class="product-card">
+      <div class="product-img pi-1">
+        <span class="product-tag">Öne Çıkan</span>
+        🎂
+      </div>
+      <div class="product-info">
+        <div class="product-name">Fransız Profiterol</div>
+        <div class="product-desc">Choux hamuru, çikolata sosu ve vanilyalı krema ile hazırlanan klasik profiterol.</div>
+        <div class="product-footer">
+          <div class="product-price">₺485</div>
+          <button class="product-add">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img pi-2">🍰</div>
+      <div class="product-info">
+        <div class="product-name">Kırmızı Kadife Pasta</div>
+        <div class="product-desc">Krem şanti ve cream cheese frosting ile katmanlı kırmızı kadife pasta.</div>
+        <div class="product-footer">
+          <div class="product-price">₺650</div>
+          <button class="product-add">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img pi-3">
+        <span class="product-tag">Yeni</span>
+        🥐
+      </div>
+      <div class="product-info">
+        <div class="product-name">Fıstıklı Baklava</div>
+        <div class="product-desc">Gaziantep fıstığı ve tereyağı ile özel tarif yufkadan yapılan baklava.</div>
+        <div class="product-footer">
+          <div class="product-price">₺320</div>
+          <button class="product-add">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img pi-4">🧁</div>
+      <div class="product-info">
+        <div class="product-name">Tiramisu</div>
+        <div class="product-desc">İtalyan espresso ve maskarpone peyniriyle hazırlanan el yapımı tiramisu.</div>
+        <div class="product-footer">
+          <div class="product-price">₺290</div>
+          <button class="product-add">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img pi-5">
+        <span class="product-tag">Sezonluk</span>
+        🍓
+      </div>
+      <div class="product-info">
+        <div class="product-name">Çilek Charlotte</div>
+        <div class="product-desc">Taze çilek ve hafif krem ile hazırlanan ladyfinger çerçeveli pasta.</div>
+        <div class="product-footer">
+          <div class="product-price">₺580</div>
+          <button class="product-add">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CRAFT -->
+<section id="atölye">
+  <div class="craft-section reveal">
+    <div class="craft-steps">
+      <p class="section-eyebrow">Atölye</p>
+      <h2 class="section-title">Bir pastanın <em>yolculuğu</em></h2>
+      <div class="craft-step">
+        <span class="craft-step-num">01</span>
+        <div>
+          <div class="craft-step-title">Malzeme Seçimi</div>
+          <div class="craft-step-text">Her sabah saat 05:00'de başlayan süreç, Türkiye'nin en iyi tedarikçilerinden gelen malzemelerin titizlikle seçilmesiyle açılır. Sezonuna göre yerelden, kalitesi için dünyadan.</div>
+        </div>
+      </div>
+      <div class="craft-step">
+        <span class="craft-step-num">02</span>
+        <div>
+          <div class="craft-step-title">Hamur Hazırlığı</div>
+          <div class="craft-step-text">Choux, sablé, feuilletée — her hamurun kendine özgü ritmi var. Ustalarımız hamurları makine değil, elleriyle dinleyerek hazırlar.</div>
+        </div>
+      </div>
+      <div class="craft-step">
+        <span class="craft-step-num">03</span>
+        <div>
+          <div class="craft-step-title">Pişirme & Dinlendirme</div>
+          <div class="craft-step-text">Fırın sıcaklığından dinlendirme süresine kadar her detay önceden belirlenmiş. Ama her ürün, son kararı ustanın gözüne bırakır.</div>
+        </div>
+      </div>
+      <div class="craft-step">
+        <span class="craft-step-num">04</span>
+        <div>
+          <div class="craft-step-title">Son Dokunuş</div>
+          <div class="craft-step-text">Dekorasyon yalnızca görsellik için değil, lezzeti tamamlamak için vardır. Her dokunuş, müşterinin ilk lokmasına giden bir mektuptur.</div>
+        </div>
+      </div>
+    </div>
+    <div class="craft-visual">
+      <div class="craft-visual-inner">👨‍🍳</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="testimonials-header reveal" style="padding: 0 56px 0">
+    <p class="section-eyebrow">Müşterilerimiz</p>
+    <h2 class="section-title" style="color:var(--warm-white); max-width:500px; margin: 0 auto">Ne diyorlar?</h2>
+  </div>
+  <div style="height:48px"></div>
+  <div class="testimonials-grid" style="padding: 0 56px">
+    <div class="testimonial-card reveal">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Kızımın düğün pastasını buraya sipariş ettim. Hem göz hem damak şöleni oldu. Misafirler hâlâ soruyor."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">👩</div>
+        <div>
+          <div class="testimonial-name">Selin Arslan</div>
+          <div class="testimonial-role">Kadıköy, İstanbul</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"İstanbul'da onlarca pastane denedim. Turan'ın profiterolü hepsini geride bırakıyor. O çikolata sosu ayrı bir sanat."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">👨</div>
+        <div>
+          <div class="testimonial-name">Burak Çelik</div>
+          <div class="testimonial-role">Beşiktaş, İstanbul</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Her yıl doğum günümde Turan'dan sipariş alıyorum. Bu yıl 8. yılım. Bir tradisyon haline geldi artık."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">👩</div>
+        <div>
+          <div class="testimonial-name">Melis Yıldız</div>
+          <div class="testimonial-role">Üsküdar, İstanbul</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="galeri">
+  <div class="gallery-header reveal">
+    <p class="section-eyebrow">Galeri</p>
+    <h2 class="section-title">Atölyemizden <em>kareler</em></h2>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item large">
+      🎂
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Özel Tasarım Pastalar</span></div>
+    </div>
+    <div class="gallery-item">
+      🥐
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Baklava & Börek</span></div>
+    </div>
+    <div class="gallery-item">
+      🍰
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Katlı Pastalar</span></div>
+    </div>
+    <div class="gallery-item">
+      🧁
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Cupcake Koleksiyonu</span></div>
+    </div>
+    <div class="gallery-item">
+      🍫
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Çikolata Atölyesi</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="iletisim">
+  <div class="cta-left reveal">
+    <p class="section-eyebrow">Siparişler</p>
+    <h2 class="cta-title">Özel gününüz<br>için buradayız</h2>
+    <div class="cta-info">
+      <div class="cta-info-item">
+        <span>Çalışma Saatleri</span>
+        <span>08:00 — 21:00</span>
+      </div>
+      <div class="cta-info-item">
+        <span>Adres</span>
+        <span>Bağdat Cad. No:142, Kadıköy</span>
+      </div>
+    </div>
+  </div>
+  <div class="cta-actions reveal">
+    <a href="tel:+902165550000" class="cta-btn">📞 Bizi Arayın</a>
+    <a href="#" class="cta-btn-outline">Online Sipariş →</a>
+    <a href="https://wa.me/905550000000" class="cta-btn-outline" style="display:flex;align-items:center;justify-content:center;gap:8px">💬 WhatsApp</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="footer-logo">Turan Pastanesi</span>
+      <p class="footer-tagline">"Her dilimde bir hikaye, her lokmasında bir anı."</p>
+    </div>
+    <div class="footer-col">
+      <h4>Ürünler</h4>
+      <ul>
+        <li><a href="#">Özel Pastalar</a></li>
+        <li><a href="#">Kurabiye Kutuları</a></li>
+        <li><a href="#">Baklava Çeşitleri</a></li>
+        <li><a href="#">Sezonluk Ürünler</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kurumsal</h4>
+      <ul>
+        <li><a href="#">Hikayemiz</a></li>
+        <li><a href="#">Atölye Turu</a></li>
+        <li><a href="#">Basın</a></li>
+        <li><a href="#">Kariyer</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>İletişim</h4>
+      <ul>
+        <li><a href="#">Bağdat Cad. No:142</a></li>
+        <li><a href="#">Kadıköy, İstanbul</a></li>
+        <li><a href="tel:+902165550000">0216 555 00 00</a></li>
+        <li><a href="mailto:merhaba@turanpastanesi.com">merhaba@turanpastanesi.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <hr class="footer-divider">
+  <div class="footer-bottom">
+    <p>© 2024 Turan Pastanesi. Tüm hakları saklıdır.</p>
+    <div class="footer-social">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">TikTok</a>
+    </div>
+  </div>
+</footer>
+
+<!-- CART BUBBLE -->
+<div class="cart-bubble" id="cartBubble">
+  🛒
+  <div class="cart-count" id="cartCount">0</div>
+</div>
+
+<script>
+  // NAV scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // PARTICLE system
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.size = Math.random() * 2 + 0.5;
+      this.speedX = (Math.random() - 0.5) * 0.4;
+      this.speedY = -Math.random() * 0.6 - 0.2;
+      this.opacity = Math.random() * 0.6 + 0.2;
+      this.gold = Math.random() > 0.5;
+    }
+    update() {
+      this.x += this.speedX;
+      this.y += this.speedY;
+      if (this.y < -10) this.reset();
+    }
+    draw() {
+      ctx.save();
+      ctx.globalAlpha = this.opacity;
+      ctx.fillStyle = this.gold ? '#B8943A' : '#D4AC58';
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+  function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animateParticles);
+  }
+  animateParticles();
+
+  // REVEAL on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // CART
+  let cartCount = 0;
+  const countEl = document.getElementById('cartCount');
+  document.querySelectorAll('.product-add').forEach(btn => {
+    btn.addEventListener('click', () => {
+      cartCount++;
+      countEl.textContent = cartCount;
+      btn.textContent = '✓';
+      btn.style.background = 'var(--gold)';
+      btn.style.color = 'var(--ink)';
+      setTimeout(() => { btn.textContent = '+'; btn.style.background = ''; btn.style.color = ''; }, 1200);
+    });
+  });
+</script>
+</body>
+</html>
